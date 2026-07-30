@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Savory Bistro | Premium Dining</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fcfbf7;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #b58328;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b58328;
+        }
+
+        /* Hero Section */
+        .hero {
+            /* Placeholder background color. Replace with your own image URL if desired */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://unsplash.com') no-repeat center center/cover;
+            background-color: #222; 
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #b58328;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background-color: #94691e;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 10px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #b58328;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            color: #777;
+            margin-bottom: 50px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .menu-price {
+            color: #b58328;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .menu-desc {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Info Section (Hours & Location) */
+        .info-section {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 60px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .info-box h3 {
+            color: #b58328;
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-transform: uppercase;
+        }
+
+        .info-box p {
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #666;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 14px;
+            border-top: 1px solid #222;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 20px;
+            }
+            .nav-links li {
+                margin: 0 15px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Savory Bistro</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Experience Culinary Excellence</h1>
+                <p>Fresh ingredients, master chefs, and an unforgettable cozy ambiance.</p>
+                <a href="#menu" class="btn">View Our Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Our Specialties</h2>
+            <p class="section-subtitle">A curated selection of our guest favorites</p>
+            
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item">
+                    <img src="https://unsplash.com" alt="Ribeye Steak" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <span class="menu-name">Prime Ribeye Steak</span>
+                            <span class="menu-price">$34</span>
+                        </div>
+                        <p class="menu-desc">Grass-fed ribeye grilled over local hardwood, served with garlic herb butter and rosemary fingerling potatoes.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-item">
+                    <img src="https://unsplash.com" alt="Seafood Pasta" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <span class="menu-name">Tuscan Seafood Pasta</span>
+                            <span class="menu-price">$26</span>
+                        </div>
+                        <p class="menu-desc">Freshly caught shrimp, mussels, and calamari tossed in a spicy white wine tomato reduction over handmade linguine.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-item">
+                    <img src="https://unsplash.com" alt="Avocado Salad" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <span class="menu-name">Harvest Avocado Salad</span>
+                            <span class="menu-price">$16</span>
+                        </div>
+                        <p class="menu-desc">Organic field greens, fresh avocado, heirloom tomatoes, and toasted pumpkin seeds, drizzled with citrus vinaigrette.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hours and Location Section -->
+    <section id="contact" class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>Our Location</h3>
+                    <p>123 Gourmet Boulevard</p>
+                    <p>Suite 400, Foodie District</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+                <div class="info-box">
+                    <h3>Opening Hours</h3>
+                    <p>Mon - Thu: 4:00 PM - 10:00 PM</p>
+                    <p>Fri - Sat: 4:00 PM - 11:00 PM</p>
+                    <p>Sunday: 11:00 AM - 9:00 PM</p>
